@@ -1,4 +1,4 @@
-const CACHE_NAME = "wsc-layperson-v15";
+const CACHE_NAME = "wsc-layperson-v15-fix1";
 const ASSETS = [
   "./",
   "./index.html",

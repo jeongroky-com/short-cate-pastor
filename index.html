@@ -5249,8 +5249,7 @@ ${n.quotes || "-"}
           showToast("내보낼 목회자 연구 노트가 아직 없습니다.");
           return;
         }
-        const parts = ["# 웨스트민스터 소요리문답 목회자 연구 노트 아카이브
-"];
+        const parts = ["# 웨스트민스터 소요리문답 목회자 연구 노트 아카이브\n"];
         notedIds.forEach(id => {
           const it = DATA.items.find(x => x.id === id);
           const x = PASTOR_INDEX[String(id)] || {};
@@ -5280,8 +5279,7 @@ ${n.quotes || "-"}
 `
           );
         });
-        const blob = new Blob([parts.join("
-")], { type: "text/markdown;charset=utf-8" });
+        const blob = new Blob([parts.join("\n")], { type: "text/markdown;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = `wsc-pastor-sermon-notes-${getTodayStr()}.md`;
@@ -5328,6 +5326,42 @@ ${n.quotes || "-"}
           closePastorPinModal();
           modal.classList.remove("open");
     
+      applyPastorModeUI();
+          renderAppView();
+          showToast("목회자 연구 모드가 활성화되었습니다.");
+        } else {
+          showToast("PIN 번호가 일치하지 않습니다.");
+          inputPastorPin.select();
+        }
+      }
+
+      document.getElementById("btnTogglePastorMode").addEventListener("click", () => {
+        if (pastorState.enabled) {
+          pastorState.enabled = false;
+          savePastorState();
+          applyPastorModeUI();
+          if (state.appView === "pastor") state.appView = "study";
+          renderAppView();
+          showToast("목회자 모드가 잠금(해제)되었습니다.");
+        } else {
+          openPastorPinModal("unlock");
+        }
+      });
+      document.getElementById("btnPastorLockFromArchive").addEventListener("click", () => {
+        pastorState.enabled = false;
+        savePastorState();
+        applyPastorModeUI();
+        switchAppView("study");
+        showToast("목회자 모드가 잠금(해제)되었습니다.");
+      });
+      document.getElementById("btnChangePastorPin").addEventListener("click", () => openPastorPinModal("change"));
+      document.getElementById("btnClosePastorPin").addEventListener("click", closePastorPinModal);
+      document.getElementById("btnCancelPastorPin").addEventListener("click", closePastorPinModal);
+      document.getElementById("btnSubmitPastorPin").addEventListener("click", submitPastorPin);
+      inputPastorPin.addEventListener("keydown", (e) => { if (e.key === "Enter") submitPastorPin(); });
+      pastorPinModal.addEventListener("click", (e) => { if (e.target === pastorPinModal) closePastorPinModal(); });
+
+
       // === v15: PASTOR MODE PHASE 3 (PRESENTATION · PRINT/PDF HANDOUT · 52-WEEK SERIES PLANNER) ===
       if (!Array.isArray(pastorState.preachedWeeks)) pastorState.preachedWeeks = [];
 
@@ -5701,7 +5735,7 @@ ${n.quotes || "-"}
           if (tmpl === "student") {
             let blankedKo = escapeHtml(it.a_ko);
             (it.recall || []).forEach(kw => {
-              const esc = escapeHtml(kw).replace(/[.*+?^${}()|[\]\]/g, "\$&");
+              const esc = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
               blankedKo = blankedKo.replace(new RegExp(esc, "g"), m => `<span class="handout-blank">${m}</span>`);
             });
             const p0 = (it.proofs && it.proofs[0]) ? it.proofs[0] : null;
@@ -5812,40 +5846,6 @@ ${n.quotes || "-"}
         setPastorMainView(pastorState.paView || "archive");
       };
 
-      applyPastorModeUI();
-          renderAppView();
-          showToast("목회자 연구 모드가 활성화되었습니다.");
-        } else {
-          showToast("PIN 번호가 일치하지 않습니다.");
-          inputPastorPin.select();
-        }
-      }
-
-      document.getElementById("btnTogglePastorMode").addEventListener("click", () => {
-        if (pastorState.enabled) {
-          pastorState.enabled = false;
-          savePastorState();
-          applyPastorModeUI();
-          if (state.appView === "pastor") state.appView = "study";
-          renderAppView();
-          showToast("목회자 모드가 잠금(해제)되었습니다.");
-        } else {
-          openPastorPinModal("unlock");
-        }
-      });
-      document.getElementById("btnPastorLockFromArchive").addEventListener("click", () => {
-        pastorState.enabled = false;
-        savePastorState();
-        applyPastorModeUI();
-        switchAppView("study");
-        showToast("목회자 모드가 잠금(해제)되었습니다.");
-      });
-      document.getElementById("btnChangePastorPin").addEventListener("click", () => openPastorPinModal("change"));
-      document.getElementById("btnClosePastorPin").addEventListener("click", closePastorPinModal);
-      document.getElementById("btnCancelPastorPin").addEventListener("click", closePastorPinModal);
-      document.getElementById("btnSubmitPastorPin").addEventListener("click", submitPastorPin);
-      inputPastorPin.addEventListener("keydown", (e) => { if (e.key === "Enter") submitPastorPin(); });
-      pastorPinModal.addEventListener("click", (e) => { if (e.target === pastorPinModal) closePastorPinModal(); });
 
       applyPastorModeUI();
       applyThemeAndScale();
