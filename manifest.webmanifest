@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "웨스트민스터 소요리문답 (영한 직독직해)",
+  "short_name": "소요리문답",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1e3a8a",
+  "background_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "./icons/wsc-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/wsc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

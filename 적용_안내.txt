@@ -1,0 +1,32 @@
+==========================================================
+🌊 공용 Edge-TTS 4종 팩 적용 안내 (어떤 웹앱이든 1줄 연결)
+==========================================================
+
+1. 포함된 4개 파일
+- api/tts.js          : Vercel 서버리스 Edge-TTS 음성 합성기 (영국식/미국식/한국어 남·여 29종 지원)
+- package.json        : msedge-tts 패키지 자동 설치 설정
+- vercel.json         : Vercel 함수 실행 시간 설정
+- edge-tts-client.js  : 기존 웹앱의 speechSynthesis를 자동으로 가로채 고품질 Edge-TTS로 재생
+
+2. 다른 웹앱에 적용하는 방법 (2단계)
+[1단계] 위 4개 파일(api 폴더 포함)을 적용할 웹앱의 최상위 폴더에 그대로 복사합니다.
+        ※ 만약 그 웹앱에 이미 package.json이 있다면, dependencies 안에 "msedge-tts": "2.1.1" 한 줄만 추가하세요.
+
+[2단계] 적용할 웹앱의 index.html 파일을 열고 </head> 태그 바로 위에 아래 1줄을 붙여넣습니다.
+
+<script src="./edge-tts-client.js"></script>
+
+3. 선택 옵션 (성우·속도를 바꾸고 싶을 때)
+<script src="./edge-tts-client.js"
+        data-en-voice="en-GB-RyanNeural"
+        data-ko-voice="ko-KR-InJoonNeural"
+        data-en-rate="0.92"
+        data-ko-rate="1.1"></script>
+
+- 영국식 영어 추천: en-GB-SoniaNeural (여성), en-GB-RyanNeural (남성), en-GB-LibbyNeural (여성), en-GB-ThomasNeural (남성)
+- 한국어 추천: ko-KR-SunHiNeural (여성), ko-KR-InJoonNeural (남성), ko-KR-HyunsuMultilingualNeural (남성)
+
+4. 배포 및 확인
+- GitHub에 올린 뒤 Vercel에서 배포하면 아이폰 Safari·아이패드·안드로이드·PC 모두에서
+  기본 기계음(유나 등) 대신 고품질 Edge-TTS 음성이 자동으로 재생됩니다.
+- 인터넷이 끊겼거나 내 컴퓨터에서 로컬 파일(file://)로 열었을 때는 자동으로 기존 브라우저 음성으로 안전하게 전환됩니다.

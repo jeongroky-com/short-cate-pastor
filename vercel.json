@@ -1,0 +1,10 @@
+{
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "functions": {
+    "api/tts.js": {
+      "maxDuration": 10
+    }
+  }
+}
